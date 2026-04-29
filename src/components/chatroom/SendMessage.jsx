@@ -35,17 +35,18 @@ const SendMessage = () => {
 	};
 
 	return (
-		<div className="bg-gray-200 fixed w-full bottom-0 py-10 shadow-lg">
+		<div className="bg-base-200 border-t border-base-300 fixed w-full bottom-0 py-4 shadow-lg">
 			<form onSubmit={handleSubmit} className="px-2 container-wrap flex">
 				<input
 					type="text"
 					placeholder="Type here"
-					className="input w-full focus:outline-none bg-gray-100 rounded-r-none text-base-100"
+					className="input input-bordered w-full rounded-r-none focus:outline-none"
 					value={value}
 					onChange={(e) => setValue(e.target.value)}
 				/>
+
 				<button
-					className="bg-gray-500 w-auto text-white text-sm px-5 rounded-r-md"
+					className="btn btn-primary rounded-l-none"
 					type="submit"
 				>
 					Send
