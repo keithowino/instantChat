@@ -15,12 +15,6 @@ const Login = () => {
 		}
 	};
 
-	// useEffect(() => {
-	// 	if (currentUser) {
-	// 		navigate("/room");
-	// 	}
-	// }, []);
-
 	useEffect(() => {
 		if (currentUser) {
 			navigate("/room");

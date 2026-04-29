@@ -1,9 +1,10 @@
 import React from "react";
-import { images } from "../constants";
 import { userAuth } from "../lib/context/AuthContext";
 
 const Navbar = () => {
 	const { currentUser, logout } = userAuth();
+
+	console.log(currentUser);
 
 	const handleLogout = async () => {
 		try {
@@ -14,7 +15,7 @@ const Navbar = () => {
 	};
 
 	return (
-		<div className="navbar bg-neutral text-neutral-content">
+		<div className="navbar fixed z-10 bg-neutral text-neutral-content">
 			<div className="container-wrap">
 				<div className="flex-1">
 					<a className="btn btn-ghost normal-case text-xl">
@@ -29,7 +30,7 @@ const Navbar = () => {
 								className="btn btn-ghost btn-circle avatar"
 							>
 								<div className="w-10 rounded-full">
-									<img src={images.user_icon_placeholder} />
+									<img src={currentUser.photoURL} />
 								</div>
 							</label>
 							<ul
@@ -46,7 +47,6 @@ const Navbar = () => {
 									<a>Settings</a>
 								</li>
 								<li>
-									{/* <a>Logout</a> */}
 									<button
 										className="btn btn-primary"
 										onClick={handleLogout}

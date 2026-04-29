@@ -1,13 +1,36 @@
 import { useState } from "react";
+import { userAuth } from "../../lib/context/AuthContext";
+import { addDoc, collection, serverTimestamp } from "firebase/firestore";
+import { db } from "../../lib/firebase.config";
 
 const SendMessage = () => {
 	const [value, setValue] = useState("");
 
-	console.log(value);
+	const { currentUser } = userAuth();
 
-	const handleSubmit = (e) => {
+	console.log(currentUser);
+
+	const handleSubmit = async (e) => {
 		e.preventDefault();
-		// ...
+
+		if (value.trim() === "") {
+			alert("Enter a valid message!");
+			return;
+		}
+
+		try {
+			const { displayName, uid, photoURL } = currentUser;
+			await addDoc(collection(db, "instantChatMsg"), {
+				text: value,
+				name: displayName,
+				avatar: photoURL,
+				createdAt: serverTimestamp(),
+				uid,
+			});
+		} catch (error) {
+			console.log(error);
+		}
+
 		setValue("");
 	};
 
